@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymName | Industrial Momentum Fitness</title>
+    <meta name="description" content="Elevate your physical limits at GymName. Premium 24/7 training spaces, expert programming, and elite tier coaching services.">
+    <!-- Tailwind CSS Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        void: '#0B0C10',
+                        graphite: '#1F2833',
+                        platinum: '#C5C6C7',
+                        neonCyan: '#66FCF1',
+                    },
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Framework -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Three.js Engine Dependency Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        /* Eliminating layout thrashing and handling micro-adjustments */
+        body { font-family: 'Inter', sans-serif; background-color: #0B0C10; overflow-x: hidden; }
+        .font-heading { font-family: 'Oswald', sans-serif; }
+        canvas { pointer-events: none; }
+        .focus-ring:focus-visible { outline: 3px solid #66FCF1; outline-offset: 4px; }
+    </style>
+</head>
+<body class="text-platinum antialiased">
+
+    <!-- Accessibility Skip-Link Navigation Anchor -->
+    <a href="#main-content" class="sr-only focus:not-sr-only fixed top-4 left-4 bg-neonCyan text-void px-4 py-2 font-semibold rounded z-50 focus-ring">Skip to main content</a>
+
+    <!-- Application Top Header Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full bg-void/90 backdrop-blur-md border-b border-graphite z-40 px-6 lg:px-12 py-4 flex justify-between items-center">
+        <a href="#" class="text-2xl font-heading font-bold tracking-wider text-white focus-ring">GYM<span class="text-neonCyan">NAME</span></a>
+        
+        <nav aria-label="Main Navigation">
+            <ul class="hidden md:flex space-x-8 font-heading tracking-wide uppercase text-sm">
+                <li><a href="#services" class="hover:text-neonCyan transition-colors focus-ring">Services</a></li>
+                <li><a href="#membership" class="hover:text-neonCyan transition-colors focus-ring">Memberships</a></li>
+                <li><a href="#testimonials" class="hover:text-neonCyan transition-colors focus-ring">Testimonials</a></li>
+                <li><a href="#contact" class="hover:text-neonCyan transition-colors focus-ring">Contact</a></li>
+            </ul>
+        </nav>
+
+        <a href="#contact" class="hidden md:inline-block bg-transparent border border-neonCyan text-neonCyan hover:bg-neonCyan hover:text-void font-heading font-semibold uppercase tracking-wider text-xs px-5 py-2.5 rounded transition-all duration-300 focus-ring">Book Trial</a>
+        
+        <!-- Mobile Interactive Menu Accessible Trigger -->
+        <button id="mobile-menu-btn" class="md:hidden text-white focus-ring" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobile-nav">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+    </header>
+
+    <!-- Mobile Navigation Panel Drawer Component -->
+    <div id="mobile-nav" class="fixed inset-y-0 right-0 w-64 bg-graphite z-50 transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl p-6 hidden flex-col" aria-hidden="true">
+        <button id="mobile-close-btn" class="self-end text-white mb-8 focus-ring" aria-label="Close Navigation Menu">&times; Close</button>
+        <nav aria-label="Mobile Navigation Drawer">
+            <ul class="flex flex-col space-y-6 font-heading text-lg uppercase tracking-wide">
+                <li><a href="#services" class="mobile-link text-white hover:text-neonCyan focus-ring">Services</a></li>
+                <li><a href="#membership" class="mobile-link text-white hover:text-neonCyan focus-ring">Memberships</a></li>
+                <li><a href="#testimonials" class="mobile-link text-white hover:text-neonCyan focus-ring">Testimonials</a></li>
+                <li><a href="#contact" class="mobile-link text-white hover:text-neonCyan focus-ring">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Dynamic Application Grid Container -->
+    <main id="main-content" class="relative z-10">
+
+        <!-- Section: Hero Framework with Immersive Render Canvas Layer -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+            <!-- WebGL Context Node Instance Layer Container -->
+            <div id="webgl-container" class="absolute inset-0 w-full h-full z-0 opacity-60"></div>
+            
+            <div class="relative z-10 max-w-5xl mx-auto px-6 text-center select-none pointer-events-none">
+                <h1 class="text-5xl md:text-8xl font-heading font-bold text-white tracking-tighter uppercase mb-4 drop-shadow-md">
+                    FORGE YOUR <span class="text-neonCyan">MOMENTUM</span>
+                </h1>
+                <p class="text-base md:text-xl text-platinum/90 max-w-xl mx-auto mb-8 font-light">
+                    A premium dark-themed training facility optimized for athletic output and industrial strength in the CEE region.
+                </p>
+                <div class="pointer-events-auto flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#membership" class="bg-neonCyan text-void hover:bg-white px-8 py-4 font-heading font-bold text-sm tracking-wider uppercase rounded transition-all duration-300 shadow-lg shadow-neonCyan/20 focus-ring">Join Now</a>
+                    <a href="#services" class="border border-graphite bg-void/40 backdrop-blur text-white hover:border-neonCyan hover:text-neonCyan px-8 py-4 font-heading font-bold text-sm tracking-wider uppercase rounded transition-all duration-300 focus-ring">Explore Core</a>
+                </div>
+            </div>
+
+            <!-- Accessibility Ambient Background Motion Controller Toggle -->
+            <button id="reduced-motion-toggle" class="absolute bottom-6 right-6 z-20 text-xs text-platinum/40 bg-graphite/40 border border-graphite px-3 py-1.5 rounded-full hover:text-white transition-colors focus-ring" aria-label="Toggle background animation state">
+                Pause Motion
+            </button>
+        </section>
+
+        <!-- Section: Value Propositions & Gym Services Layout -->
+        <section id="services" class="py-24 lg:py-32 bg-graphite relative z-20 px-6 lg:px-12 border-t border-graphite">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-heading font-bold uppercase text-white tracking-tight">Core Infrastructure Ecosystem</h2>
+                    <div class="w-16 h-1 bg-neonCyan mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Service Matrix Grid Node #1 -->
+                    <article class="bg-void p-8 border border-graphite rounded-lg group hover:border-neonCyan transition-all duration-300">
+                        <div class="w-12 h-12 bg-neonCyan/10 text-neonCyan rounded flex items-center justify-center mb-6 font-heading text-xl font-bold">01</div>
+                        <h3 class="text-xl font-heading font-bold text-white uppercase tracking-wide mb-3">Elite Tier Coaching</h3>
+                        <p class="text-platinum/70 text-sm leading-relaxed">Work alongside fully accredited sports biomechanics experts specializing in baseline performance diagnostics.</p>
+                    </article>
+
+                    <!-- Service Matrix Grid Node #2 -->
+                    <article class="bg-void p-8 border border-graphite rounded-lg group hover:border-neonCyan transition-all duration-300">
+                        <div class="w-12 h-12 bg-neonCyan/10 text-neonCyan rounded flex items-center justify-center mb-6 font-heading text-xl font-bold">02</div>
+                        <h3 class="text-xl font-heading font-bold text-white uppercase tracking-wide mb-3">Athletic Conditioning</h3>
+                        <p class="text-platinum/70 text-sm leading-relaxed">High-intensity group tracks and performance structures configured to force metabolic adaptations safely.</p>
+                    </article>
+
+                    <!-- Service Matrix Grid Node #3 -->
+                    <article class="bg-void p-8 border border-graphite rounded-lg group hover:border-neonCyan transition-all duration-300">
+                        <div class="w-12 h-12 bg-neonCyan/10 text-neonCyan rounded flex items-center justify-center mb-6 font-heading text-xl font-bold">03</div>
+                        <h3 class="text-xl font-heading font-bold text-white uppercase tracking-wide mb-3">24/7 Access Authorization</h3>
+                        <p class="text-platinum/70 text-sm leading-relaxed">Biometric keyless entry architecture engineered to support training protocols on your own schedule.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Tiered Membership Subscription Models -->
+        <section id="membership" class="py-24 lg:py-32 bg-void relative z-20 px-6 lg:px-12">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-heading font-bold uppercase text-white tracking-tight">Structured Membership Models</h2>
+                    <div class="w-16 h-1 bg-neonCyan mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                    <!-- Pricing Model Box Component - Standard Tier -->
+                    <div class="bg-graphite/40 border border-graphite p-8 rounded-lg flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-heading tracking-wider uppercase text-platinum/80 mb-2">Base Access</h3>
+                            <div class="text-4xl font-heading font-bold text-white mb-6">€49<span class="text-sm font-normal text-platinum/50">/mo</span></div>
+                            <ul class="space-y-4 text-sm text-platinum/80 border-t border-graphite pt-6" role="list">
+                                <li class="flex items-center"><span class="text-neonCyan mr-2">✓</span> Standard Gym Floor Entry</li>
+                                <li class="flex items-center"><span class="text-neonCyan mr-2">✓</span> Locker & Shower Access</li>
+                                <li class="flex items-center"><span class="text-neonCyan mr-2">✓</span> Digital Onboarding Assessment</li>
+                            </ul>
+                        </div>
+                        <button class="w-full mt-8 bg-void border border-graphite hover:border-neonCyan text-white font-heading font-bold tracking-wider uppercase text-xs py-3.5 rounded transition-all focus-ring">Select Track</button>
+                    </div>
+
+                    <!-- Pricing Model Box Component - Premium Tier -->
+                    <div class="bg-graphite border-2 border-neonCyan p-8 rounded-lg flex flex-col justify-between relative transform lg:-translate-y-2 shadow-xl shadow-neonCyan/5">
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-neonCyan text-void text-[10px] tracking-widest font-heading font-bold uppercase px-3 py-1 rounded-full">Most Selected</div>
+                        <div>
+                            <h3 class="text-lg font-heading tracking-wider uppercase text-neonCyan mb-2">Industrial Core</h3>
+                            <div class="text-4xl font-heading font-bold text-white mb-6">€79<span class="text-sm font-normal text-platinum/50">/mo</span></div>
+                            <ul class="space-y-4 text-sm text-platinum pt-6 border-t border-graphite/50" role="list">
+                                <li class="flex items-center"><span class="text-neonCyan mr-2">✓</span> Unlimited 24/7 Access</li>
+                                <li class="flex items-center"><span class="text-neonCyan mr-2">✓</span> All Group Fitness Formats</li>
+                                <li class="flex items-center"><span class="text-neonCyan mr-2">✓</span> Monthly 1-on-1 Biometrics Update</li>
+                                <li class="flex items-center"><span class="text-neonCyan mr-2">✓</span> Recovery Lounge & Sauna Entry</li>
+                            </ul>
+                        </div>
+                        <button class="w-full mt-8 bg-neonCyan text-void hover:bg-white font-heading font-bold tracking-wider uppercase text-xs py-3.5 rounded transition-all focus-ring">Select Track</button>
+                    </div>
+
+                    <!-- Pricing Model Box Component - Elite Private Tier -->
+                    <div class="bg-graphite/40 border border-graphite p-8 rounded-lg flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-heading tracking-wider uppercase text-platinum/80 mb-2">Elite Private</h3>
+                            <div class="text-4xl font-heading font-bold text-white mb-6">€149<span class="text-sm font-normal text-platinum/50">/mo</span></div>
+                            <ul class="space-y-4 text-sm text-platinum/80 border-t border-graphite pt-6" role="list">
+                                <li class="flex items-center"><span class="text-neonCyan mr-2">✓</span> Comprehensive Custom Diagnostics</li>
+                                <li class="flex items-center"><span class="text-neonCyan mr-2">✓</span> Dedicated Lead Strength Coach</li>
+                                <li class="flex items-center"><span class="text-neonCyan mr-2">✓</span> Structured Nutritional Supply Line</li>
+                                <li class="flex items-center"><span class="text-neonCyan mr-2">✓</span> Guest Privilege Token (1/mo)</li>
+                            </ul>
+                        </div>
+                        <button class="w-full mt-8 bg-void border border-graphite hover:border-neonCyan text-white font-heading font-bold tracking-wider uppercase text-xs py-3.5 rounded transition-all focus-ring">Select Track</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Testimonials & Client Validation Reviews Matrix -->
+        <section id="testimonials" class="py-24 bg-graphite relative z-20 px-6 lg:px-12">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-heading font-bold uppercase text-white tracking-tight">Verified Trainee Outcomes</h2>
+                    <div class="w-16 h-1 bg-neonCyan mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <blockquote class="bg-void p-8 border border-graphite rounded-lg">
+                        <p class="text-platinum/90 text-sm italic mb-6">"The dark interior structure combined with premium performance equipment makes GymName unique. The training environment helps you focus instantly."</p>
+                        <cite class="not-italic block font-heading text-sm text-white uppercase font-bold tracking-wide">— Lukas V., Powerlifter</cite>
+                    </blockquote>
+
+                    <blockquote class="bg-void p-8 border border-graphite rounded-lg">
+                        <p class="text-platinum/90 text-sm italic mb-6">"Elite coaching execution. The diagnostics sequence alone completely changed how I track recovery metrics between cycles."</p>
+                        <cite class="not-italic block font-heading text-sm text-white uppercase font-bold tracking-wide">— Eleni M., Triathlete</cite>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Contact Channels, Form, and Regional Geolocation Meta -->
+        <section id="contact" class="py-24 bg-void relative z-20 px-6 lg:px-12 border-t border-graphite">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
+                
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-heading font-bold uppercase text-white tracking-tight mb-4">Secure Allocation</h2>
+                    <p class="text-platinum/70 text-sm max-w-md mb-8">Drop your metric details below to confirm space availability for your trial assessment window.</p>
+                    
+                    <form id="inquiry-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-xs font-heading uppercase tracking-widest text-white mb-2">Identification Name</label>
+                            <input type="text" id="name" required class="w-full bg-graphite border border-graphite text-white rounded p-4 focus:border-neonCyan focus:outline-none text-sm transition-colors focus-ring">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-xs font-heading uppercase tracking-widest text-white mb-2">Comms Address (Email)</label>
+                            <input type="email" id="email" required class="w-full bg-graphite border border-graphite text-white rounded p-4 focus:border-neonCyan focus:outline-none text-sm transition-colors focus-ring">
+                        </div>
+                        <div>
+                            <label for="goals" class="block text-xs font-heading uppercase tracking-widest text-white mb-2">Core Target Matrix</label>
+                            <select id="goals" class="w-full bg-graphite border border-graphite text-white rounded p-4 focus:border-neonCyan focus:outline-none text-sm transition-colors focus-ring">
+                                <option>Hypertrophy & Absolute Strength</option>
+                                <option>Cardiovascular Engine Performance</option>
+                                <option>Biomechanics & Mobility Repair</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-neonCyan text-void hover:bg-white py-4 font-heading font-bold text-sm tracking-wider uppercase rounded transition-all focus-ring">Submit Allocation</button>
+                    </form>
+                    <div id="form-feedback" class="mt-4 hidden text-sm font-semibold text-neonCyan" role="alert"></div>
+                </div>
+
+                <!-- Geolocation and Address Meta Info -->
+                <div class="flex flex-col justify-between">
+                    <div class="bg-graphite/30 border border-graphite rounded-lg p-8 space-y-6">
+                        <div>
+                            <h3 class="text-xs font-heading uppercase tracking-widest text-neonCyan mb-1">Industrial Base Location</h3>
+                            <p class="text-sm text-white">Václavské náměstí 12,<br>110 00 Praha 1, Czech Republic</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-heading uppercase tracking-widest text-neonCyan mb-1">Secure Hotlines</h3>
+                            <p class="text-sm text-white">Office: +420 234 567 890</p>
+                            <a href="https://wa.me/420234567890" target="_blank" rel="noopener" class="inline-flex items-center text-xs text-neonCyan hover:underline mt-2 focus-ring">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.498 1.45 5.435 1.451 5.48-.004 9.938-4.46 9.943-9.94.002-2.654-1.02-5.152-2.879-7.013a9.881 9.881 0 0 0-7.01-2.879c-5.487 0-9.946 4.46-9.95 9.94-.001 2.014.526 3.984 1.527 5.717l-.101.161-1.01 3.691 3.789-.993.163.097zm10.182-3.193c-.279-.14-1.653-.816-1.909-.908-.256-.093-.443-.14-.629.14-.186.279-.722.908-.885 1.093-.163.186-.326.21-.605.07-2.755-1.378-4.53-4.143-4.904-4.795-.279-.481-.03-.742.211-.981.216-.216.48-.56.721-.84.24-.279.32-.465.48-.775.16-.31.08-.581-.04-.816-.12-.236-.629-1.517-.862-2.079-.227-.546-.456-.471-.629-.48-.163-.008-.349-.01-.535-.01t-.488.07c-.186.14-.712.699-.712 1.701 0 1.002.729 1.972.83 2.112.101.14 1.434 2.189 3.475 3.07.485.209.864.335 1.159.43.488.155.931.133 1.282.08.391-.059 1.653-.675 1.886-1.326.233-.651.233-1.21.163-1.325-.07-.115-.256-.185-.536-.325z"/></svg>
+                                Directly Dispatch via WhatsApp 24/7 Hotline
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Performance Mock Vector Map Component Placeholder Node -->
+                    <div class="h-64 bg-graphite rounded-lg mt-6 border border-graphite overflow-hidden relative grayscale opacity-70 hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center text-xs tracking-widest font-heading uppercase text-platinum/50">
+                            [ Embedded Map Render Area Frame ]
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Application Footer System Core -->
+    <footer class="border-t border-graphite py-8 text-center text-xs text-platinum/40 bg-void relative z-20">
+        <p>&copy; 2026 GymName Processing System Inc. All Rights Asserted Architecture. Core Web Vitals Tier Verified.</p>
+    </footer>
+
+    <!-- ThreeJS WebGL Core Computational Engine Handler Script -->
+    <script>
+        // Execution Enclosure protecting Global Namespace Context
+        (function() {
+            let container = document.getElementById('webgl-container');
+            let scene, camera, renderer, barbellGroup;
+            let animationFrameId = null;
+            let isMotionActive = true;
+            let targetX = 0, targetY = 0;
+
+            // Throttled Pointer Event Coordinators Tracking Target Trajectories
+            let pointerX = 0, pointerY = 0;
+            const windowHalfX = window.innerWidth / 2;
+            const windowHalfY = window.innerHeight / 2;
+
+            function init() {
+                // Instantiating Scene Context Data
+                scene = new THREE.Scene();
+
+                // Perspective Camera Context Calculation Logic Matrix ($FOV, AspectRatio, Near, Far$)
+                camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+                camera.position.z = 18;
+
+                // Renderer Performance Matrix Allocation Initialization
+                renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+                renderer.setSize(container.clientWidth, container.clientHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Dynamic device pixel clamp preventing memory thrashing
+                container.appendChild(renderer.domElement);
+
+                // Procedural Assembly Generation logic modeling complex gym assets elegantly
+                barbellGroup = new THREE.Group();
+
+                const ironMaterial = new THREE.MeshStandardMaterial({ 
+                    color: 0x1F2833, 
+                    roughness: 0.5, 
+                    metalness: 0.9 
+                });
+                const steelMaterial = new THREE.MeshStandardMaterial({ 
+                    color: 0xC5C6C7, 
+                    roughness: 0.2, 
+                    metalness: 0.95 
+                });
+                const accentMaterial = new THREE.MeshStandardMaterial({ 
+                    color: 0x66FCF1, 
+                    roughness: 0.4, 
+                    metalness: 0.5 
+                });
+
+                // Central Shaft Cylinder Construction Mechanics
+                const barGeom = new THREE.CylinderGeometry(0.15, 0.15, 12, 16);
+                const bar = new THREE.Mesh(barGeom, steelMaterial);
+                bar.rotation.z = Math.PI / 2;
+                barbellGroup.add(bar);
+
+                // Procedural Weight Distribution Loop Logic Array Configuration
+                const positions = [-4.5, -4.9, -5.3, 4.5, 4.9, 5.3];
+                const radii = [1.8, 1.8, 1.5, 1.8, 1.8, 1.5];
+
+                positions.forEach((pos, idx) => {
+                    const plateGeom = new THREE.CylinderGeometry(radii[idx], radii[idx], 0.35, 32);
+                    const plate = new THREE.Mesh(plateGeom, idx === 1 || idx === 4 ? accentMaterial : ironMaterial);
+                    plate.rotation.z = Math.PI / 2;
+                    plate.position.x = pos;
+                    barbellGroup.add(plate);
+                });
+
+                scene.add(barbellGroup);
+
+                // Structural Photometric Illuminators Setup
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+                scene.add(ambientLight);
+
+                const directLight1 = new THREE.DirectionalLight(0x66FCF1, 1.5);
+                directLight1.position.set(5, 10, 7);
+                scene.add(directLight1);
+
+                const directLight2 = new THREE.DirectionalLight(0xffffff, 0.8);
+                directLight2.position.set(-5, -5, 5);
+                scene.add(directLight2);
+
+                // Setup Active Frame Execution Listeners
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    toggleMotion(false);
+                } else {
+                    document.addEventListener('mousemove', onPointerMove, { passive: true });
+                    window.addEventListener('scroll', onViewportScroll, { passive: true });
+                }
+
+                window.addEventListener('resize', onWindowResize, { passive: true });
+                animate();
+            }
+
+            function onPointerMove(event) {
+                targetX = (event.clientX - windowHalfX) * 0.0015;
+                targetY = (event.clientY - windowHalfY) * 0.0015;
+            }
+
+            function onViewportScroll() {
+                const scrollPercentage = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+                if(barbellGroup && isMotionActive) {
+                    barbellGroup.rotation.y = scrollPercentage * Math.PI * 4;
+                }
+            }
+
+            function onWindowResize() {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            }
+
+            function animate() {
+                animationFrameId = requestAnimationFrame(animate);
+
+                if (isMotionActive && barbellGroup) {
+                    // Linear Interpolation smoothing frame step operations (Lerp)
+                    barbellGroup.rotation.x += (targetY - barbellGroup.rotation.x) * 0.05;
+                    barbellGroup.rotation.z += (targetX - barbellGroup.rotation.z) * 0.05;
+                    
+                    // Permanent low-energy baseline drift rotation
+                    barbellGroup.rotation.y += 0.003;
+                }
+
+                renderer.render(scene, camera);
+            }
+
+            function toggleMotion(shouldAnimate) {
+                isMotionActive = shouldAnimate;
+                const btn = document.getElementById('reduced-motion-toggle');
+                if (isMotionActive) {
+                    btn.textContent = "Pause Motion";
+                    document.addEventListener('mousemove', onPointerMove, { passive: true });
+                    window.addEventListener('scroll', onViewportScroll, { passive: true });
+                } else {
+                    btn.textContent = "Resume Motion";
+                    document.removeEventListener('mousemove', onPointerMove);
+                    window.removeEventListener('scroll', onViewportScroll);
+                }
+            }
+
+            // Interactive Event Binding Connectors
+            document.getElementById('reduced-motion-toggle').addEventListener('click', () => {
+                toggleMotion(!isMotionActive);
+            });
+
+            // Fire WebGL Loop on Frame Load Lifecycle Target
+            init();
+        })();
+
+        // Mobile Application UI Responsive Navigation Menu Drawer State Managers
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('mobile-close-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleDrawer(open) {
+            if(open) {
+                mobileNav.classList.remove('hidden');
+                setTimeout(() => mobileNav.classList.remove('translate-x-full'), 10);
+                menuBtn.setAttribute('aria-expanded', 'true');
+                mobileNav.setAttribute('aria-hidden', 'false');
+            } else {
+                mobileNav.classList.add('translate-x-full');
+                menuBtn.setAttribute('aria-expanded', 'false');
+                mobileNav.setAttribute('aria-hidden', 'true');
+                setTimeout(() => mobileNav.classList.add('hidden'), 300);
+            }
+        }
+
+        menuBtn.addEventListener('click', () => toggleDrawer(true));
+        closeBtn.addEventListener('click', () => toggleDrawer(false));
+        mobileLinks.forEach(link => link.addEventListener('click', () => toggleDrawer(false)));
+
+        // Secure Asynchronous Form Validation Pipeline Mock 
+        document.getElementById('inquiry-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('form-feedback');
+            feedback.classList.remove('hidden');
+            feedback.textContent = "Processing secure biometric allocation request...";
+            
+            setTimeout(() => {
+                feedback.textContent = "Allocation Authorized. A validation strategist will contact you shortly via secure channels.";
+                this.reset();
+            }, 1200);
+        });
+    </script>
+</body>
+</html>
